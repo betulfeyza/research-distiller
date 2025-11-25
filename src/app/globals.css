@@ -1,13 +1,35 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand Colors */
+  --color-indigo-900: #1e1b4b;
+  /* Deep Knowledge */
+  --color-indigo-800: #312e81;
+  --color-indigo-100: #e0e7ff;
+
+  --color-coral-500: #f43f5e;
+  /* Action */
+  --color-coral-600: #e11d48;
+
+  --color-cream-50: #fdfbf7;
+  /* Background */
+  --color-cream-100: #f5f5f4;
+
+  --color-text-main: #1c1917;
+  --color-text-muted: #57534e;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+
+  /* Typography */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-merriweather), serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
 }
 
 html,
@@ -17,17 +39,24 @@ body {
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-text-main);
+  background: var(--color-cream-50);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--color-indigo-900);
+  line-height: 1.2;
 }
 
 a {
@@ -35,8 +64,42 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+button {
+  font-family: var(--font-sans);
+}
+
+/* Article Card Hover Effect */
+.article-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.article-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.15) !important;
+  border-color: var(--color-indigo-100) !important;
+}
+
+/* Topic Pills */
+.topic-scroll-container {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.topic-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.topic-pill {
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.topic-pill:hover {
+  transform: translateY(-1px);
+}
+
+.topic-pill:active {
+  transform: translateY(0);
 }
