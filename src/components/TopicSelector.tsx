@@ -44,6 +44,7 @@ export default function TopicSelector() {
                     <button
                         key={topic.id}
                         onClick={() => toggleTopic(topic.id)}
+                        className="card"
                         style={{
                             display: "flex",
                             flexDirection: "column",
@@ -51,21 +52,20 @@ export default function TopicSelector() {
                             justifyContent: "center",
                             padding: "2rem",
                             background: selectedTopics.includes(topic.id)
-                                ? "var(--color-indigo-900)"
-                                : "var(--glass-bg)",
+                                ? "var(--color-primary)"
+                                : "var(--color-bg-card)",
                             color: selectedTopics.includes(topic.id)
                                 ? "white"
                                 : "var(--color-text-main)",
                             border: selectedTopics.includes(topic.id)
-                                ? "2px solid var(--color-indigo-900)"
-                                : "1px solid var(--glass-border)",
-                            borderRadius: "16px",
+                                ? "1px solid var(--color-primary)"
+                                : "1px solid var(--color-border)",
                             cursor: "pointer",
                             transition: "all 0.2s ease",
                             boxShadow: selectedTopics.includes(topic.id)
-                                ? "0 10px 25px -5px rgba(30, 27, 75, 0.4)"
-                                : "var(--glass-shadow)",
-                            transform: selectedTopics.includes(topic.id) ? "scale(1.05)" : "scale(1)",
+                                ? "var(--shadow-lg)"
+                                : "var(--shadow-sm)",
+                            transform: selectedTopics.includes(topic.id) ? "translateY(-4px)" : "translateY(0)",
                         }}
                     >
                         <span style={{ fontSize: "2.5rem", marginBottom: "1rem" }}>{topic.icon}</span>
@@ -78,18 +78,12 @@ export default function TopicSelector() {
                 <button
                     onClick={handleContinue}
                     disabled={selectedTopics.length === 0}
+                    className="btn btn-primary"
                     style={{
                         padding: "1rem 3rem",
                         fontSize: "1.1rem",
-                        background: selectedTopics.length > 0 ? "var(--color-coral-500)" : "#ccc",
-                        color: "white",
-                        border: "none",
-                        borderRadius: "12px",
-                        fontWeight: "600",
+                        opacity: selectedTopics.length > 0 ? 1 : 0.5,
                         cursor: selectedTopics.length > 0 ? "pointer" : "not-allowed",
-                        transition: "all 0.2s ease",
-                        boxShadow: selectedTopics.length > 0 ? "0 4px 12px rgba(244, 63, 94, 0.3)" : "none",
-                        opacity: selectedTopics.length > 0 ? 1 : 0.7
                     }}
                 >
                     {t("topics.continue")}

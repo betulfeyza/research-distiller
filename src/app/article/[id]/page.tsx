@@ -40,7 +40,7 @@ export default function ArticlePage({ params }: { params: Promise<{ id: string }
 
     if (loading) {
         return (
-            <div style={{ minHeight: "100vh", background: "var(--color-cream-50)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div style={{ minHeight: "100vh", background: "var(--color-bg-main)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <div style={{ fontSize: "1.2rem", color: "var(--color-text-muted)" }}>Distilling research...</div>
             </div>
         );
@@ -48,44 +48,44 @@ export default function ArticlePage({ params }: { params: Promise<{ id: string }
 
     if (!article) {
         return (
-            <div style={{ minHeight: "100vh", background: "var(--color-cream-50)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div style={{ minHeight: "100vh", background: "var(--color-bg-main)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <div style={{ fontSize: "1.2rem", color: "var(--color-text-muted)" }}>Article not found.</div>
             </div>
         );
     }
 
     return (
-        <div style={{ minHeight: "100vh", background: "var(--color-cream-50)" }}>
+        <div style={{ minHeight: "100vh", background: "var(--color-bg-main)" }}>
             {/* Navigation */}
-            <nav style={{ padding: "1.5rem 2rem", maxWidth: "1000px", margin: "0 auto" }}>
-                <Link href="/dashboard" style={{
+            <nav className="container" style={{ padding: "1.5rem 2rem" }}>
+                <Link href="/dashboard" className="btn btn-ghost" style={{
                     display: "inline-flex",
                     alignItems: "center",
-                    color: "var(--color-text-muted)",
-                    fontWeight: "600",
-                    fontSize: "0.9rem"
+                    gap: "0.5rem",
+                    paddingLeft: 0
                 }}>
                     ← {t("article.back")}
                 </Link>
             </nav>
 
-            <main style={{ maxWidth: "1000px", margin: "0 auto", padding: "0 2rem 4rem" }}>
+            <main className="container" style={{ padding: "0 2rem 4rem", maxWidth: "1000px" }}>
                 {/* Header */}
                 <header style={{ marginBottom: "3rem" }}>
                     <div style={{
                         textTransform: "uppercase",
                         letterSpacing: "0.05em",
-                        color: "var(--color-coral-600)",
-                        fontWeight: "bold",
-                        marginBottom: "1rem"
+                        color: "var(--color-secondary)",
+                        fontWeight: "700",
+                        marginBottom: "1rem",
+                        fontSize: "0.875rem"
                     }}>
                         {article.journal} • {article.date}
                     </div>
                     <h1 style={{
-                        fontSize: "2.5rem",
-                        color: "var(--color-indigo-900)",
+                        fontSize: "clamp(2rem, 4vw, 3rem)",
                         marginBottom: "1.5rem",
-                        lineHeight: "1.2"
+                        lineHeight: "1.1",
+                        letterSpacing: "-0.02em"
                     }}>
                         {article.title[language]}
                     </h1>
@@ -93,9 +93,9 @@ export default function ArticlePage({ params }: { params: Promise<{ id: string }
                     {/* Persona Toggle */}
                     <div style={{
                         display: "inline-flex",
-                        background: "var(--color-indigo-100)",
-                        padding: "0.25rem",
-                        borderRadius: "12px"
+                        background: "var(--color-border)",
+                        padding: "4px",
+                        borderRadius: "14px"
                     }}>
                         <button
                             onClick={() => setPersona("5yo")}
@@ -104,10 +104,10 @@ export default function ArticlePage({ params }: { params: Promise<{ id: string }
                                 borderRadius: "10px",
                                 border: "none",
                                 background: persona === "5yo" ? "white" : "transparent",
-                                color: persona === "5yo" ? "var(--color-indigo-900)" : "var(--color-indigo-800)",
+                                color: persona === "5yo" ? "var(--color-text-main)" : "var(--color-text-muted)",
                                 fontWeight: "600",
                                 cursor: "pointer",
-                                boxShadow: persona === "5yo" ? "0 2px 8px rgba(0,0,0,0.1)" : "none",
+                                boxShadow: persona === "5yo" ? "var(--shadow-sm)" : "none",
                                 transition: "all 0.2s ease"
                             }}
                         >
@@ -120,10 +120,10 @@ export default function ArticlePage({ params }: { params: Promise<{ id: string }
                                 borderRadius: "10px",
                                 border: "none",
                                 background: persona === "entrepreneur" ? "white" : "transparent",
-                                color: persona === "entrepreneur" ? "var(--color-indigo-900)" : "var(--color-indigo-800)",
+                                color: persona === "entrepreneur" ? "var(--color-text-main)" : "var(--color-text-muted)",
                                 fontWeight: "600",
                                 cursor: "pointer",
-                                boxShadow: persona === "entrepreneur" ? "0 2px 8px rgba(0,0,0,0.1)" : "none",
+                                boxShadow: persona === "entrepreneur" ? "var(--shadow-sm)" : "none",
                                 transition: "all 0.2s ease"
                             }}
                         >
@@ -133,13 +133,7 @@ export default function ArticlePage({ params }: { params: Promise<{ id: string }
                 </header>
 
                 {/* Content Card */}
-                <div style={{
-                    background: "white",
-                    borderRadius: "24px",
-                    padding: "3rem",
-                    boxShadow: "var(--glass-shadow)",
-                    border: "1px solid var(--glass-border)"
-                }}>
+                <div className="card" style={{ padding: "3rem" }}>
                     <div style={{ marginBottom: "3rem" }}>
                         <h2 style={{
                             fontSize: "1.5rem",
@@ -161,15 +155,16 @@ export default function ArticlePage({ params }: { params: Promise<{ id: string }
 
                     {persona === "entrepreneur" && (
                         <div style={{
-                            background: "var(--color-cream-100)",
+                            background: "var(--color-bg-main)",
                             padding: "2rem",
                             borderRadius: "16px",
-                            border: "1px solid rgba(0,0,0,0.05)"
+                            border: "1px solid var(--color-border)"
                         }}>
                             <h3 style={{
                                 fontSize: "1.25rem",
                                 marginBottom: "1.5rem",
-                                color: "var(--color-coral-600)"
+                                color: "var(--color-secondary)",
+                                fontWeight: "700"
                             }}>
                                 {t("article.actionItems")}
                             </h3>
@@ -186,7 +181,7 @@ export default function ArticlePage({ params }: { params: Promise<{ id: string }
                                         alignItems: "start"
                                     }}>
                                         <span style={{
-                                            background: "var(--color-coral-500)",
+                                            background: "var(--color-secondary)",
                                             color: "white",
                                             width: "24px",
                                             height: "24px",

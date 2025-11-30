@@ -1,29 +1,26 @@
 :root {
-  /* Brand Colors */
-  --color-indigo-900: #1e1b4b;
-  /* Deep Knowledge */
-  --color-indigo-800: #312e81;
-  --color-indigo-100: #e0e7ff;
+  /* Modern Palette - Slate & Blue */
+  --color-bg-main: #f8fafc;
+  --color-bg-card: #ffffff;
 
-  --color-coral-500: #f43f5e;
-  /* Action */
-  --color-coral-600: #e11d48;
+  --color-text-main: #0f172a;
+  --color-text-muted: #64748b;
 
-  --color-cream-50: #fdfbf7;
-  /* Background */
-  --color-cream-100: #f5f5f4;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-secondary: #f43f5e;
 
-  --color-text-main: #1c1917;
-  --color-text-muted: #57534e;
+  --color-border: #e2e8f0;
+  --color-border-hover: #cbd5e1;
 
-  /* Glassmorphism */
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.5);
-  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 
   /* Typography */
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-serif: var(--font-merriweather), serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  --font-display: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
 * {
@@ -40,7 +37,7 @@ body {
 
 body {
   color: var(--color-text-main);
-  background: var(--color-cream-50);
+  background: var(--color-bg-main);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -53,53 +50,82 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-weight: 700;
-  color: var(--color-indigo-900);
-  line-height: 1.2;
+  color: var(--color-text-main);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 a {
   color: inherit;
   text-decoration: none;
+  transition: color 0.2s ease;
 }
 
 button {
   font-family: var(--font-sans);
+  cursor: pointer;
 }
 
-/* Article Card Hover Effect */
-.article-card {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+/* Utilities */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
 }
 
-.article-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.15) !important;
-  border-color: var(--color-indigo-100) !important;
-}
-
-/* Topic Pills */
-.topic-scroll-container {
-  -ms-overflow-style: none;
-  /* IE and Edge */
-  scrollbar-width: none;
-  /* Firefox */
-}
-
-.topic-scroll-container::-webkit-scrollbar {
-  display: none;
-}
-
-.topic-pill {
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
   transition: all 0.2s ease;
-  white-space: nowrap;
+  border: none;
+  font-size: 1rem;
 }
 
-.topic-pill:hover {
+.btn-primary {
+  background: var(--color-primary);
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-hover);
   transform: translateY(-1px);
+  box-shadow: var(--shadow-lg);
 }
 
-.topic-pill:active {
-  transform: translateY(0);
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.btn-ghost:hover {
+  color: var(--color-text-main);
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  padding: 2rem;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  border-color: var(--color-border-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }

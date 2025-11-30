@@ -2,142 +2,190 @@
 
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
+import LanguageSelector from "@/components/LanguageSelector";
+import UserProfileSection from "@/components/UserProfileSection";
+import Header from "@/components/Header";
+import FileUploadSection from "@/components/FileUploadSection";
 
 export default function LandingPage() {
   const { t } = useLanguage();
 
   return (
-    <div style={{
-      minHeight: "100vh",
-      background: "linear-gradient(135deg, #FFF5F2 0%, #FFF0F5 100%)",
-      color: "var(--color-indigo-900)",
-      fontFamily: "var(--font-outfit), sans-serif"
-    }}>
-      {/* Navigation */}
-      <nav style={{
-        padding: "2rem",
-        maxWidth: "1200px",
-        margin: "0 auto",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center"
-      }}>
-        <div style={{ fontSize: "1.5rem", fontWeight: "bold", color: "var(--color-coral-600)" }}>
-          Research Distiller
-        </div>
-        <div style={{ display: "flex", gap: "1rem" }}>
-          <Link href="/login" style={{
-            padding: "0.75rem 1.5rem",
-            borderRadius: "12px",
-            fontWeight: "600",
-            color: "var(--color-indigo-900)",
-            textDecoration: "none"
-          }}>
-            Login
-          </Link>
-          <Link href="/register" style={{
-            padding: "0.75rem 1.5rem",
-            borderRadius: "12px",
-            background: "var(--color-coral-500)",
-            color: "white",
-            fontWeight: "600",
-            textDecoration: "none",
-            boxShadow: "0 4px 12px rgba(255, 107, 107, 0.3)"
-          }}>
-            Get Started
-          </Link>
-        </div>
-      </nav>
+    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+      <Header />
 
       {/* Hero Section */}
-      <main style={{
-        maxWidth: "1000px",
-        margin: "0 auto",
-        padding: "4rem 2rem",
-        textAlign: "center"
-      }}>
-        <h1 style={{
-          fontSize: "4rem",
-          fontWeight: "800",
-          lineHeight: "1.1",
-          marginBottom: "1.5rem",
-          background: "linear-gradient(to right, var(--color-indigo-900), var(--color-coral-600))",
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent"
-        }}>
-          Complex Research,<br />Simply Explained.
-        </h1>
-        <p style={{
-          fontSize: "1.5rem",
-          color: "var(--color-text-muted)",
-          maxWidth: "700px",
-          margin: "0 auto 3rem",
-          lineHeight: "1.6"
-        }}>
-          We use AI to distill dense academic papers into simple stories for kids or actionable insights for entrepreneurs.
-        </p>
+      <main style={{ flex: 1 }}>
+        <section style={{ padding: "8rem 0 6rem", textAlign: "center" }}>
+          <div className="container">
+            <div style={{
+              display: "inline-block",
+              padding: "0.5rem 1rem",
+              background: "var(--color-indigo-100)",
+              color: "var(--color-primary)",
+              borderRadius: "100px",
+              fontWeight: "600",
+              fontSize: "0.875rem",
+              marginBottom: "2rem",
+              border: "1px solid rgba(37, 99, 235, 0.1)"
+            }}>
+              {t("home.badge")}
+            </div>
 
-        <div style={{ display: "flex", justifyContent: "center", gap: "1rem", marginBottom: "5rem" }}>
-          <Link href="/register" style={{
-            padding: "1rem 2.5rem",
-            fontSize: "1.2rem",
-            borderRadius: "16px",
-            background: "var(--color-indigo-900)",
-            color: "white",
-            fontWeight: "bold",
-            textDecoration: "none",
-            boxShadow: "0 10px 25px rgba(30, 27, 75, 0.2)",
-            transition: "transform 0.2s"
-          }}>
-            Start Distilling Free
-          </Link>
-        </div>
+            <h1 style={{ fontSize: "clamp(3rem, 6vw, 5rem)", marginBottom: "1.5rem", letterSpacing: "-0.04em" }}>
+              {t("home.title.prefix")}<br />
+              <span className="gradient-text">{t("home.title.suffix")}</span>
+            </h1>
+
+            <p style={{ fontSize: "1.25rem", color: "var(--color-text-muted)", maxWidth: "600px", margin: "0 auto 3rem" }}>
+              {t("home.subtitle")}
+            </p>
+
+            <div style={{ display: "flex", justifyContent: "center", gap: "1rem", flexWrap: "wrap" }}>
+              <Link href="/register" className="btn btn-primary" style={{ padding: "1rem 2rem", fontSize: "1.125rem" }}>
+                {t("home.cta.start")}
+              </Link>
+              <Link href="#how-it-works" className="btn btn-ghost" style={{ padding: "1rem 2rem", fontSize: "1.125rem" }}>
+                {t("home.cta.how")}
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Trusted By Section */}
+        <section style={{ padding: "2rem 0", borderBottom: "1px solid var(--color-border)", background: "white" }}>
+          <div className="container" style={{ textAlign: "center" }}>
+            <p style={{ fontSize: "0.875rem", color: "var(--color-text-muted)", marginBottom: "1.5rem", fontWeight: "600", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+              {t("home.trusted")}
+            </p>
+            <div style={{ display: "flex", justifyContent: "center", gap: "3rem", flexWrap: "wrap", opacity: 0.6, filter: "grayscale(100%)" }}>
+              {/* Placeholder Logos */}
+              <span style={{ fontSize: "1.5rem", fontWeight: "700" }}>MIT</span>
+              <span style={{ fontSize: "1.5rem", fontWeight: "700" }}>Stanford</span>
+              <span style={{ fontSize: "1.5rem", fontWeight: "700" }}>Harvard</span>
+              <span style={{ fontSize: "1.5rem", fontWeight: "700" }}>Oxford</span>
+              <span style={{ fontSize: "1.5rem", fontWeight: "700" }}>Cambridge</span>
+            </div>
+          </div>
+        </section>
 
         {/* Features Grid */}
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-          gap: "2rem",
-          textAlign: "left"
-        }}>
-          <div style={{
-            background: "white",
-            padding: "2rem",
-            borderRadius: "24px",
-            boxShadow: "0 4px 20px rgba(0,0,0,0.05)"
-          }}>
-            <div style={{ fontSize: "2rem", marginBottom: "1rem" }}>🧸</div>
-            <h3 style={{ fontSize: "1.5rem", marginBottom: "0.5rem", fontWeight: "bold" }}>5-Year-Old Mode</h3>
-            <p style={{ color: "var(--color-text-muted)", lineHeight: "1.6" }}>
-              Turn complex jargon into simple, engaging stories that anyone can understand.
-            </p>
+        <section style={{ padding: "4rem 0 8rem", background: "var(--color-bg-main)" }}>
+          <div className="container">
+            <div style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+              gap: "2rem"
+            }}>
+              <div className="card">
+                <div style={{
+                  width: "48px",
+                  height: "48px",
+                  background: "var(--color-bg-main)",
+                  borderRadius: "12px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: "1.5rem",
+                  marginBottom: "1.5rem"
+                }}>🧸</div>
+                <h3 style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>{t("home.feature.5yo.title")}</h3>
+                <p style={{ color: "var(--color-text-muted)" }}>
+                  {t("home.feature.5yo.desc")}
+                </p>
+              </div>
+
+              <div className="card">
+                <div style={{
+                  width: "48px",
+                  height: "48px",
+                  background: "var(--color-bg-main)",
+                  borderRadius: "12px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: "1.5rem",
+                  marginBottom: "1.5rem"
+                }}>💡</div>
+                <h3 style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>{t("home.feature.structured.title")}</h3>
+                <p style={{ color: "var(--color-text-muted)" }}>
+                  {t("home.feature.structured.desc")}
+                </p>
+              </div>
+
+              <div className="card">
+                <div style={{
+                  width: "48px",
+                  height: "48px",
+                  background: "var(--color-bg-main)",
+                  borderRadius: "12px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: "1.5rem",
+                  marginBottom: "1.5rem"
+                }}>🌍</div>
+                <h3 style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>{t("home.feature.universal.title")}</h3>
+                <p style={{ color: "var(--color-text-muted)" }}>
+                  {t("home.feature.universal.desc")}
+                </p>
+              </div>
+            </div>
           </div>
-          <div style={{
-            background: "white",
-            padding: "2rem",
-            borderRadius: "24px",
-            boxShadow: "0 4px 20px rgba(0,0,0,0.05)"
-          }}>
-            <div style={{ fontSize: "2rem", marginBottom: "1rem" }}>💼</div>
-            <h3 style={{ fontSize: "1.5rem", marginBottom: "0.5rem", fontWeight: "bold" }}>Entrepreneur Mode</h3>
-            <p style={{ color: "var(--color-text-muted)", lineHeight: "1.6" }}>
-              Extract key insights, market opportunities, and actionable steps for your business.
-            </p>
+        </section>
+
+        {/* How It Works Section */}
+        <section id="how-it-works" style={{ padding: "6rem 0", background: "white" }}>
+          <div className="container">
+            <div style={{ textAlign: "center", marginBottom: "4rem" }}>
+              <h2 style={{ fontSize: "2.5rem", marginBottom: "1rem" }}>{t("home.how.title")}</h2>
+              <p style={{ color: "var(--color-text-muted)", fontSize: "1.125rem" }}>
+                {t("home.how.subtitle")}
+              </p>
+            </div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: "3rem", textAlign: "center" }}>
+              <div>
+                <div style={{
+                  width: "64px", height: "64px", background: "var(--color-indigo-100)", color: "var(--color-primary)",
+                  borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center",
+                  fontSize: "1.5rem", fontWeight: "bold", margin: "0 auto 1.5rem"
+                }}>1</div>
+                <h3 style={{ fontSize: "1.25rem", marginBottom: "0.5rem" }}>{t("home.how.step1.title")}</h3>
+                <p style={{ color: "var(--color-text-muted)" }}>{t("home.how.step1.desc")}</p>
+              </div>
+              <div>
+                <div style={{
+                  width: "64px", height: "64px", background: "var(--color-indigo-100)", color: "var(--color-primary)",
+                  borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center",
+                  fontSize: "1.5rem", fontWeight: "bold", margin: "0 auto 1.5rem"
+                }}>2</div>
+                <h3 style={{ fontSize: "1.25rem", marginBottom: "0.5rem" }}>{t("home.how.step2.title")}</h3>
+                <p style={{ color: "var(--color-text-muted)" }}>{t("home.how.step2.desc")}</p>
+              </div>
+              <div>
+                <div style={{
+                  width: "64px", height: "64px", background: "var(--color-indigo-100)", color: "var(--color-primary)",
+                  borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center",
+                  fontSize: "1.5rem", fontWeight: "bold", margin: "0 auto 1.5rem"
+                }}>3</div>
+                <h3 style={{ fontSize: "1.25rem", marginBottom: "0.5rem" }}>{t("home.how.step3.title")}</h3>
+                <p style={{ color: "var(--color-text-muted)" }}>{t("home.how.step3.desc")}</p>
+              </div>
+            </div>
+
+            <FileUploadSection />
           </div>
-          <div style={{
-            background: "white",
-            padding: "2rem",
-            borderRadius: "24px",
-            boxShadow: "0 4px 20px rgba(0,0,0,0.05)"
-          }}>
-            <div style={{ fontSize: "2rem", marginBottom: "1rem" }}>🌍</div>
-            <h3 style={{ fontSize: "1.5rem", marginBottom: "0.5rem", fontWeight: "bold" }}>Multilingual</h3>
-            <p style={{ color: "var(--color-text-muted)", lineHeight: "1.6" }}>
-              Read summaries in English, Spanish, or Turkish with our instant translation engine.
-            </p>
-          </div>
-        </div>
+        </section>
+
+
       </main>
+
+      <footer style={{ borderTop: "1px solid var(--color-border)", padding: "2rem 0", textAlign: "center", color: "var(--color-text-muted)" }}>
+        <div className="container">
+          © {new Date().getFullYear()} {t("footer.rights")}
+        </div>
+      </footer>
     </div>
   );
 }

@@ -10,8 +10,8 @@ interface User {
 
 interface AuthContextType {
     user: User | null;
-    login: (email: string) => void;
-    register: (name: string, email: string) => void;
+    login: (email: string, password?: string) => void;
+    register: (name: string, email: string, password?: string) => void;
     logout: () => void;
     loading: boolean;
 }
@@ -24,33 +24,75 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const router = useRouter();
 
     useEffect(() => {
-        // Check local storage for existing session
-        const storedUser = localStorage.getItem("rd_user");
-        if (storedUser) {
-            setUser(JSON.parse(storedUser));
-        }
-        setLoading(false);
+        // Check for existing session via API
+        const checkSession = async () => {
+            try {
+                const res = await fetch("/api/auth/me");
+                if (res.ok) {
+                    const data = await res.json();
+                    setUser(data.user);
+                }
+            } catch (error) {
+                console.error("Session check failed", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+        checkSession();
     }, []);
 
-    const login = (email: string) => {
-        // Mock login - accept any email
-        const mockUser = { name: email.split("@")[0], email };
-        setUser(mockUser);
-        localStorage.setItem("rd_user", JSON.stringify(mockUser));
-        router.push("/dashboard");
+    const login = async (email: string, password?: string) => {
+        try {
+            const res = await fetch("/api/auth/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email, password }),
+            });
+
+            if (res.ok) {
+                const data = await res.json();
+                setUser(data.user);
+                router.push("/dashboard");
+            } else {
+                const error = await res.json();
+                alert(error.error || "Login failed");
+            }
+        } catch (error) {
+            console.error("Login error", error);
+            alert("An error occurred during login");
+        }
     };
 
-    const register = (name: string, email: string) => {
-        const newUser = { name, email };
-        setUser(newUser);
-        localStorage.setItem("rd_user", JSON.stringify(newUser));
-        router.push("/dashboard");
+    const register = async (name: string, email: string, password?: string) => {
+        try {
+            const res = await fetch("/api/auth/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, email, password }),
+            });
+
+            if (res.ok) {
+                const data = await res.json();
+                setUser(data.user);
+                router.push("/dashboard");
+            } else {
+                const error = await res.json();
+                alert(error.error || "Registration failed");
+            }
+        } catch (error) {
+            console.error("Registration error", error);
+            alert("An error occurred during registration");
+        }
     };
 
-    const logout = () => {
-        setUser(null);
-        localStorage.removeItem("rd_user");
-        router.push("/");
+    const logout = async () => {
+        try {
+            await fetch("/api/auth/logout", { method: "POST" });
+            setUser(null);
+            router.push("/");
+        } catch (error) {
+            console.error("Logout error", error);
+        }
     };
 
     return (

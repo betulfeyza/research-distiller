@@ -8,10 +8,10 @@ export default function TopicsPage() {
             flexDirection: "column",
             alignItems: "center",
             padding: "4rem 2rem",
-            background: "var(--color-cream-50)"
+            background: "var(--color-bg-main)"
         }}>
             <div style={{ textAlign: "center", marginBottom: "4rem" }}>
-                <h1 style={{ fontSize: "2.5rem", marginBottom: "1rem" }}>
+                <h1 style={{ fontSize: "2.5rem", marginBottom: "1rem", letterSpacing: "-0.03em" }}>
                     What interests you?
                 </h1>
                 <p style={{ fontSize: "1.2rem", color: "var(--color-text-muted)" }}>

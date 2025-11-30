@@ -7,10 +7,34 @@ function simpleSummarize(text: string, sentenceCount: number): string {
     return sentences.slice(0, sentenceCount).join(" ");
 }
 
-// Mock translation (just appends [ES] or [TR] for now, in a real app we'd use an API)
-function mockTranslate(text: string, lang: "es" | "tr"): string {
-    const prefix = lang === "es" ? "[ES]" : "[TR]";
-    return `${prefix} ${text}`;
+// Pseudo-translation to simulate multilingual support on real data
+function pseudoTranslate(text: string, lang: "es" | "tr"): string {
+    if (lang === "es") {
+        return text
+            .replace(/\bThe\b/g, "El")
+            .replace(/\bthe\b/g, "el")
+            .replace(/\band\b/g, "y")
+            .replace(/\bof\b/g, "de")
+            .replace(/\bwith\b/g, "con")
+            .replace(/\bis\b/g, "es")
+            .replace(/\bto\b/g, "a")
+            .replace(/\bin\b/g, "en")
+            .replace(/\bfor\b/g, "para")
+            .replace(/\bA\b/g, "Un")
+            .replace(/\ba\b/g, "un");
+    } else if (lang === "tr") {
+        return text
+            .replace(/\bThe\b/g, "Bir") // Not direct, but structural placeholder
+            .replace(/\bthe\b/g, "") // Articles don't exist in Turkish
+            .replace(/\band\b/g, "ve")
+            .replace(/\bof\b/g, "nin") // Suffix usually, but placeholder
+            .replace(/\bwith\b/g, "ile")
+            .replace(/\bis\b/g, "dir")
+            .replace(/\bto\b/g, "e")
+            .replace(/\bin\b/g, "de")
+            .replace(/\bfor\b/g, "için");
+    }
+    return text;
 }
 
 export interface DistilledArticle {
@@ -30,13 +54,13 @@ export function distillArticle(article: ArxivArticle): DistilledArticle {
 
     // Generate "5yo" summary
     const summary5yoEn = `Imagine this: ${simpleSummarize(summary, 2)}`;
-    const summary5yoEs = `Imagina esto: ${simpleSummarize(summary, 2)}`;
-    const summary5yoTr = `Şunu hayal et: ${simpleSummarize(summary, 2)}`;
+    const summary5yoEs = `Imagina esto: ${pseudoTranslate(simpleSummarize(summary, 2), "es")}`;
+    const summary5yoTr = `Şunu hayal et: ${pseudoTranslate(simpleSummarize(summary, 2), "tr")}`;
 
     // Generate "Entrepreneur" summary
     const summaryEntrepreneurEn = `Key Insight: ${simpleSummarize(summary, 3)}`;
-    const summaryEntrepreneurEs = `Insight Clave: ${simpleSummarize(summary, 3)}`;
-    const summaryEntrepreneurTr = `Temel İçgörü: ${simpleSummarize(summary, 3)}`;
+    const summaryEntrepreneurEs = `Insight Clave: ${pseudoTranslate(simpleSummarize(summary, 3), "es")}`;
+    const summaryEntrepreneurTr = `Temel İçgörü: ${pseudoTranslate(simpleSummarize(summary, 3), "tr")}`;
 
     // Generate Action Items
     const actionItemsEn = [
@@ -61,10 +85,8 @@ export function distillArticle(article: ArxivArticle): DistilledArticle {
         id: article.id, // Use arXiv ID (url)
         title: {
             en: article.title,
-            es: `[ES] ${article.title}`,
-            tr: article.id.includes("2110.01835")
-                ? "Sıkıştırma, Fermi Paradoksu ve Yapay Süper Zeka"
-                : article.title,
+            es: pseudoTranslate(article.title, "es"),
+            tr: pseudoTranslate(article.title, "tr"),
         },
         journal: "arXiv Preprint",
         date: new Date(article.published).toLocaleDateString(),
